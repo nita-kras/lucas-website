@@ -167,7 +167,9 @@ const handleThumbnailClick = (index) => {
     if (images[currentIndex]?.type !== 'video') setIsLargeImageView((prev) => !prev);
   };
 
-  const folderNames = [  'warmth_2026',
+  const folderNames = [  'music_video_for_love_me_like_that_2026',
+    'gunpowder_fantasies_2026',
+    'warmth_2026',
     'set_for_the_tension_held_2025',
     'a_thousand_deaths_2025',
     'hidden_away_2025',
