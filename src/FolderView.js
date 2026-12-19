@@ -169,6 +169,7 @@ const handleThumbnailClick = (index) => {
 
   const folderNames = [  'music_video_for_love_me_like_that_2026',
     'gunpowder_fantasies_2026',
+    'editorial_shoot_inside_warmth_2026',
     'warmth_2026',
     'set_for_the_tension_held_2025',
     'a_thousand_deaths_2025',

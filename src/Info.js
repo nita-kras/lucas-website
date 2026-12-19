@@ -55,9 +55,9 @@ const Info = () => {
     <li><a href="https://ranafadavi.com" target="_blank" rel="noopener noreferrer">Rana Fadavi</a></li>
     <li><a href="https://www.thesetstylist.com" target="_blank" rel="noopener noreferrer">Lee Flude</a></li>
     <li><a href="https://amyfriend.co.uk" target="_blank" rel="noopener noreferrer">Amy Friend</a></li>
-    <li><a href="https://www.ginigodwin.com" target="_blank" rel="noopener noreferrer">Gini Godwin</a></li>
+    <li><a href="https://www.luxartists.net/artists/gini-godwin" target="_blank" rel="noopener noreferrer">Gini Godwin</a></li>
     <li><a href="https://www.elena-isolini.com" target="_blank" rel="noopener noreferrer">Elena Isolin</a></li>
-    <li><a href="https://www.lalaland-artists.com/artists/lisa-jahovic-photography" target="_blank" rel="noopener noreferrer">Lisa Jahovic</a></li>
+    <li><a href="https://www.minititle.com/lisa-jahovic" target="_blank" rel="noopener noreferrer">Lisa Jahovic</a></li>
     <li><a href="https://themagnetagency.com/artists/alexandra-leavey" target="_blank" rel="noopener noreferrer">Alexandra Leavey</a></li>
     <li><a href="https://annalomax.com" target="_blank" rel="noopener noreferrer">Anna Lomax</a></li>
     <li><a href="https://samuelpidgen.com" target="_blank" rel="noopener noreferrer">Samuel Pidgen</a></li>
