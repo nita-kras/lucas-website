@@ -86,7 +86,7 @@ html, body, .topbar, .folder-link, .image-description, .work-date {
   padding: 0 !important;      /* No extra padding */
   line-height: 1 !important;  /* Keep lines tight */
   font-weight: normal !important; /* No bold */
-  text-transform: none !important; /* Preserve inline styling */
+  text-transform: uppercase !important; /* Preserve inline styling */
 }
 
 

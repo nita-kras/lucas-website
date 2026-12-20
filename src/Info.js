@@ -32,10 +32,30 @@ const Info = () => {
       <div className="info-content">
         <div className="info-text">
 
+          {/* Selected Exhibitions & Awards Section */}
+          <div>
+            <p><strong>SELECTED EXHIBITIONS & AWARDS:</strong></p>
+            <ul className="employment-list">
+              <li><a href="https://www.stanleypickergallery.org/programme/lobby-palatability/" target="_blank" rel="noopener noreferrer">‘Palatability’, Stanley Picker, 2022</a></li>
+              <li style={{ color: 'blue' }}>Goldsmiths Exchange Exhibition, HFBK, 2024</li>
+              <li><a href="https://www.gold.ac.uk/degree-shows/student-work/warmth-by-lucas-taberna-/" target="_blank" rel="noopener noreferrer">Goldsmiths degree show, Laurie Grove Baths, 2026</a></li>
+              <li><a href="https://puristgallery.uk/i-want-another-chance" target="_blank" rel="noopener noreferrer">‘I want another chance’, purist, 2026</a></li>
+              <li><a href="https://www.portobellofilmfestival.com" target="_blank" rel="noopener noreferrer">Screening of ‘A Thousand Deaths’, Portobello Film Festival, 2026</a></li>
+              <li><a href="https://www.londonartcollective.com/whats-on/after-the-centre-the-invisible-forces-of-our-time" target="_blank" rel="noopener noreferrer">‘After the centre’, London Art Collective at The Bomb Factory, 2026</a></li>
+              <li style={{ color: 'blue' }}>Recipient of V22 Studio Scholarship</li>
+            </ul>
+          </div>
+
+          <div className="space-between"></div>
+
           {/* Education Section */}
-          <p><strong>EDUCATION:</strong></p>
-          <p>BA (HONS), GOLDSMITHS UNIVERSITY</p>
-          <p>DISTINCTION, FOUNDATION DIPLOMA, KINGSTON UNIVERSITY</p>
+          <div>
+            <p><strong>EDUCATION:</strong></p>
+            <ul className="employment-list">
+              <li>BA (HONS) FINE ART, GOLDSMITHS UNIVERSITY</li>
+              <li>DISTINCTION, FOUNDATION DIPLOMA, KINGSTON UNIVERSITY</li>
+            </ul>
+          </div>
 
           <div className="space-between"></div>
 
@@ -81,11 +101,24 @@ const Info = () => {
             <li><a href="https://www.paulsmith.com/uk/discover" target="_blank" rel="noopener noreferrer">Paul Smith</a></li>
             <li><a href="https://thefootsoldiers.com" target="_blank" rel="noopener noreferrer">The Foot Soldiers</a></li>
           </ul>
-
           {/* Email Section */}
           <p><strong>EMAIL:</strong></p>
           <p>
             <a href="mailto:kastaberna@gmail.com" className="email-link">kastaberna@gmail.com</a>
+          </p>
+
+          <div className="space-between"></div>
+
+          <p><strong>INSTAGRAM:</strong></p>
+          <p>
+            <a
+              href="https://www.instagram.com/lucastaberna1/"
+              className="email-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @lucastaberna1
+            </a>
           </p>
 
           {/* Credits */}
