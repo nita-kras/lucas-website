@@ -225,14 +225,14 @@ const handleThumbnailClick = (index) => {
   const formatDescription = (description) => {
     if (!description) return <p>No description available</p>;
 
-    const splitIndex = description.search(/\n- /);
+    const splitIndex = description.search(/ \n - /);
     const narrative = splitIndex >= 0 ? description.slice(0, splitIndex).trim() : description.trim();
     const creditsText = splitIndex >= 0 ? description.slice(splitIndex).trim() : '';
 
     return (
       <>
         <div className="description-section" style={{ marginBottom: '2em' }}>
-          {narrative.split("\n").map((line, i) => (
+          {narrative.split(" \n ").map((line, i) => (
             <p key={i}><span dangerouslySetInnerHTML={{ __html: linkify(line) }} /></p>
           ))}
         </div>
@@ -293,7 +293,7 @@ const handleThumbnailClick = (index) => {
 
         {/* Credits */}
         <div className="credits-section" style={{ marginTop: '2em' }}>
-          {creditsText.split("\n").map((line, i) => {
+          {creditsText.split(" \n ").map((line, i) => {
             if (!line.trim()) return null;
             if (folderName === "a_thousand_deaths_2025" && (line.startsWith('- ') || line.startsWith('\t'))) {
   // Split ONLY on first tab group
