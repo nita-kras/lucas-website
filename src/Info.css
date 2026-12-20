@@ -117,8 +117,6 @@ html, body, .topbar, .folder-link, .image-description, .work-date {
 }
 
 /* Indentation for Education and Employment */
-.info-text p:nth-of-type(2), 
-.info-text p:nth-of-type(3),
 .employment-list li {
   margin-left: 100px;
 }
