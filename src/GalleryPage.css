@@ -146,3 +146,17 @@ html, body, .topbar, .folder-link, .image-description, .work-date {
     grid-gap: 0 !important; /* Keep horizontal gap at 0 */
     margin-bottom: 20px !important;
 }
+/* ===== LOADING SPINNER ===== */
+.gallery-loading-spinner {
+  width: 20px;
+  height: 20px;
+  margin: 200px auto;
+  border: 2px solid #ddd;
+  border-top-color: #888;
+  border-radius: 50%;
+  animation: gallery-spin 0.8s linear infinite;
+}
+
+@keyframes gallery-spin {
+  to { transform: rotate(360deg); }
+}

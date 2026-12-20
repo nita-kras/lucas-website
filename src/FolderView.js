@@ -7,6 +7,7 @@ import TopBar from './TopBar';
 const FolderView = () => {
   const { folderName } = useParams();
   const [images, setImages] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLargeImageView, setIsLargeImageView] = useState(false);
   const [titleMapping, setTitleMapping] = useState({});
@@ -64,10 +65,30 @@ const FolderView = () => {
   const workDate = folderName.split('_').pop();
 
   useEffect(() => {
+    let cancelled = false; // stops a slow, older fetch from overwriting a newer one
+
+    // Resolves when an image has loaded (or failed, so one bad file can't hang the page)
+    const preload = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = src;
+      });
+
     const fetchImages = async () => {
+      // Clear the previous work straight away so nothing stale is shown
+      setIsLoading(true);
+      setImages([]);
+      setCurrentIndex(0);
+      setThumbnailStartIndex(0);
+
       try {
         const response = await fetch(`${process.env.PUBLIC_URL}/works/worksLarge/${folderName}/images.json`);
-        if (!response.ok) return;
+        if (!response.ok) {
+          if (!cancelled) setIsLoading(false);
+          return;
+        }
         const imagesData = await response.json();
         const formattedImages = imagesData.map((img) => {
           const isVideo = img.type === "video";
@@ -83,14 +104,25 @@ const FolderView = () => {
             materials: img.materials || "No materials listed",
           };
         });
+
+        // Wait for the first large image and every thumbnail
+        const toWaitFor = [
+          formattedImages[0] && formattedImages[0].type !== 'video' ? formattedImages[0].image : null,
+          ...formattedImages.map((i) => i.thumbnail),
+        ].filter(Boolean);
+        await Promise.all(toWaitFor.map(preload));
+
+        if (cancelled) return;
         setImages(formattedImages);
-        setCurrentIndex(0);
-        setThumbnailStartIndex(0);
+        setIsLoading(false);
       } catch (error) {
         console.error('Error fetching images:', error);
+        if (!cancelled) setIsLoading(false);
       }
     };
+
     fetchImages();
+    return () => { cancelled = true; };
   }, [folderName]);
 
   const carouselGesture = useGesture(
@@ -175,11 +207,11 @@ const handleThumbnailClick = (index) => {
     'set_for_the_tension_held_2025',
     'a_thousand_deaths_2025',
     'hidden_away_2025',
-    'grinderhead_',
+    'weed_drawing_',
     'ilatd_tshirts_',
-    'laughing_2024',
+    'clown_2024',
     'stare_2024',
-    'the_end_is_coming_2024',
+    'grim_reaper_2024',
     'mother_and_child_2024',
     'lets_fuck_2024',
     'crash_landed_2024',
@@ -196,7 +228,7 @@ const handleThumbnailClick = (index) => {
     'your_mood_swings_are_giving_me_whiplash_2023',
     'ball_and_socket_2023',
     '100_2023',
-    'my_deepest_desires_2023',
+    'my_perfect_desires_2023',
     'you_&_i_2023',
     'ive_lived_2022',
     'the_sentient_oil_spoke_2022',
@@ -204,7 +236,7 @@ const handleThumbnailClick = (index) => {
     'synthesis_2022',
     'insert_me,_a_perfect_coupling_2022',
     'fever_2022',
-    'throwup_from_my_feelings_inside_','sweet_', 
+    'my_feelings_inside_','sweet_', 
     'shredding_out_of_me_2021',
   ];
 
@@ -225,14 +257,14 @@ const handleThumbnailClick = (index) => {
   const formatDescription = (description) => {
     if (!description) return <p>No description available</p>;
 
-    const splitIndex = description.search(/ \n - /);
+    const splitIndex = description.search(/\n- /);
     const narrative = splitIndex >= 0 ? description.slice(0, splitIndex).trim() : description.trim();
     const creditsText = splitIndex >= 0 ? description.slice(splitIndex).trim() : '';
 
     return (
       <>
         <div className="description-section" style={{ marginBottom: '2em' }}>
-          {narrative.split(" \n ").map((line, i) => (
+          {narrative.split("\n").map((line, i) => (
             <p key={i}><span dangerouslySetInnerHTML={{ __html: linkify(line) }} /></p>
           ))}
         </div>
@@ -293,7 +325,7 @@ const handleThumbnailClick = (index) => {
 
         {/* Credits */}
         <div className="credits-section" style={{ marginTop: '2em' }}>
-          {creditsText.split(" \n ").map((line, i) => {
+          {creditsText.split("\n").map((line, i) => {
             if (!line.trim()) return null;
             if (folderName === "a_thousand_deaths_2025" && (line.startsWith('- ') || line.startsWith('\t'))) {
   // Split ONLY on first tab group
@@ -325,7 +357,7 @@ if (line.startsWith('\t')) {
   );
 }
             return (
-  <p key={i} style={{ margin: '0.2em 0' }}>
+  <p key={i} style={{ margin: folderName === "warmth_2026" ? '0.8em 0' : '0.2em 0' }}>
     <span dangerouslySetInnerHTML={{ __html: linkify(line.replace(/\t/g, '')) }} />
   </p>
 );
@@ -337,7 +369,7 @@ if (line.startsWith('\t')) {
 
   return (
     <div className="folder-view-page">
-            <TopBar />
+      <TopBar />
       <div className="folder-view">
         {/* Left Column */}
         {!isLargeImageView && (
@@ -409,7 +441,7 @@ if (line.startsWith('\t')) {
       {/* NORMAL CAROUSEL */}
       <div className="carousel-container">
         {images.length === 0 ? (
-          <div>Loading images...</div>
+          <div className="loading-spinner" />
         ) : (
           <div className="carousel-content">
             <div className="carousel-image-wrapper" {...carouselGesture()}>
@@ -462,12 +494,14 @@ if (line.startsWith('\t')) {
       
 
       {/* DESCRIPTION */}
-      <div className={`image-description ${folderName === "a_thousand_deaths_2025" ? "tight" : ""}`}>
-        <h2>{formattedFolderName}</h2>
-        <p className="work-date">{workDate}</p>
-        <p className="material-info">{images[currentIndex]?.materials}</p>
-        <div>{formatDescription(images[currentIndex]?.description)}</div>
-      </div>
+      {!isLoading && (
+        <div className={`image-description ${folderName === "a_thousand_deaths_2025" ? "tight" : ""}`}>
+          <h2>{formattedFolderName}</h2>
+          <p className="work-date">{workDate}</p>
+          <p className="material-info">{images[currentIndex]?.materials}</p>
+          <div>{formatDescription(images[currentIndex]?.description)}</div>
+        </div>
+      )}
     </>
   )}
 </div>
