@@ -1,32 +1,16 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import './Info.css';
-import { useNavigate } from 'react-router-dom';
+import TopBar from './TopBar';
 
 
 const Info = () => {
-  const navigate = useNavigate();
   const [showAssistants, setShowAssistants] = useState(false); // ← toggle state
 
   const toggleAssistants = () => setShowAssistants(!showAssistants);
 
   return (
     <div className="info-page">
-<div className="topbar">
-  <div></div> {/* Empty div to create space on the left */}
-
-  <img
-    src={`${process.env.PUBLIC_URL}/NameLogo.jpg`}
-    alt="Logo"
-    className="topbar-logo"
-    onClick={() => navigate('/gallery')}
-    style={{ cursor: 'pointer' }}
-  />
-
-  <Link to="/gallery" className="topbar-button gallery-button">
-    Works
-  </Link>
-</div>
+<TopBar />
 
 
       <div className="info-content">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import TopBar from './TopBar';
 import { Grid, Box, Card, CardActionArea } from '@mui/material';
 import './GalleryPage.css';
 
@@ -63,13 +64,7 @@ const GalleryPage = () => {
 
   return (
     <div className="homepage">
-      <div className="topbar">
-      <Link to="/" className="topbar-logo-link">
-  <img src={`${process.env.PUBLIC_URL}/NameLogo.jpg`} alt="Logo" className="topbar-logo" />
-</Link>
-
-        <Link to="/info" className="topbar-button info-button">Info</Link>
-      </div>
+            <TopBar />
       <Box className="grid-container" sx={{ flexGrow: 1 }}>
         <Grid container spacing={2}>
           {works.map((work) => (

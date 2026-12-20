@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Grid, Box, Card, CardActionArea } from '@mui/material';
 import './Homepage.css';
+import TopBar from './TopBar';
 
 const Homepage = () => {
   const [showGallery, setShowGallery] = useState(false);  // State to control whether the gallery is shown
@@ -79,10 +80,7 @@ const Homepage = () => {
       ) : (
         // Show the gallery after clicking the logo
         <div className="gallery-page">
-          <div className="topbar">
-            <img src={`${process.env.PUBLIC_URL}/NameLogo.jpg`} alt="Logo" className="topbar-logo" />
-            <button className="topbar-button info-button" onClick={() => navigate('/info')}>Info</button>
-          </div>
+                    <TopBar />
           <Box className="grid-container" sx={{ flexGrow: 1 }}>
             <Grid container spacing={2}>
               {works.map((work) => (

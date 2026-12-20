@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useGesture } from 'react-use-gesture';
 import './FolderView.css';
+import TopBar from './TopBar';
 
 const FolderView = () => {
   const { folderName } = useParams();
@@ -336,21 +337,7 @@ if (line.startsWith('\t')) {
 
   return (
     <div className="folder-view-page">
-      <div className="topbar">
-  <div></div>
-
-  <img
-    src={`${process.env.PUBLIC_URL}/NameLogo.jpg`}
-    alt="Logo"
-    className="topbar-logo"
-    onClick={() => navigate('/gallery')}
-    style={{ cursor: 'pointer' }}
-  />
-
-  <Link to="/gallery" className="topbar-button gallery-button">
-    Works
-  </Link>
-</div>
+            <TopBar />
       <div className="folder-view">
         {/* Left Column */}
         {!isLargeImageView && (

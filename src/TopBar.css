@@ -1,0 +1,63 @@
+.site-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding: 0 10px 0 20px;
+  box-sizing: border-box;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #ccc;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.site-topbar-logo-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.site-topbar-logo {
+  max-height: 26px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.site-topbar-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.site-topbar-button {
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #000;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin: 0 10px;
+  padding: 10px 20px;
+  transition: color 0.3s;
+}
+
+.site-topbar-button:hover,
+.site-topbar-button.active {
+  background-color: transparent;
+  color: #999;
+}
+
+@media (max-width: 480px) {
+  .site-topbar {
+    padding: 0 5px 0 10px;
+  }
+
+  .site-topbar-button {
+    margin: 0 2px;
+    padding: 8px 12px;
+  }
+}
